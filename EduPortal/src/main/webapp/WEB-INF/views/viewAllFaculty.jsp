@@ -1,0 +1,96 @@
+<%@ page contentType="text/html; charset=UTF-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>View All Faculty</title>
+
+<style>
+body {
+	background-image:
+		url("https://media.istockphoto.com/id/2166497067/video/back-to-school-abstract-blackboard-blue-board-with-hand-drawn-chalk-school-supplies-frame.jpg?s=640x640&k=20&c=_q-cGe0OJOiz9ntFgg5OmjXgvVph2OmfxOKr_F6I-7E=");
+	background-size: cover; /* stretches image to full screen */
+	background-repeat: no-repeat; /* stops repetition */
+	background-position: center;
+	min-height: 100vh; 
+}
+
+table {
+	width: 90%;
+	margin: auto;
+	border-collapse: collapse;
+	font-size: 18px;
+	background: rgba(227, 225, 216, 0.6)
+}
+
+th, td {
+	padding: 10px;
+	border: 1px solid #444;
+	text-align: center;
+}
+
+h2 {
+	text-align: center;
+	color: white;
+}
+
+.btn {
+	padding: 5px 12px;
+	text-decoration: none;
+	border-radius: 6px;
+}
+
+.update {
+	background: #1a3ce8;
+	color: black;
+}
+
+.delete {
+	background: red;
+	color: black;
+}
+
+.back {
+	color: white;
+	padding-left: 45%;
+}
+</style>
+</head>
+<body>
+
+	<div class="container">
+		<h2>All Faculty Members</h2>
+
+		<table>
+			<tr>
+				<th>ID</th>
+				<th>Name</th>
+				<th>Email</th>
+				<th>Department</th>
+				<th>Subject</th>
+				<th>Mobile</th>
+				<th>Action</th>
+			</tr>
+
+			<c:forEach var="f" items="${facultyList}">
+				<tr>
+					<td>${f.id}</td>
+					<td>${f.name}</td>
+					<td>${f.email}</td>
+					<td>${f.department}</td>
+					<td>${f.subject}</td>
+					<td>${f.mobile}</td>
+					<td><a href="editFaculty?id=${f.id}" class="btn update">Update</a>
+						<a href="deleteFaculty?id=${f.id}" class="btn delete">Delete</a></td>
+				</tr>
+			</c:forEach>
+		</table>
+
+		<br> <a href="${pageContext.request.contextPath}/adminDashboard"
+			class="btn back"> Back to Dashboard</a>
+	</div>
+
+</body>
+</html>
